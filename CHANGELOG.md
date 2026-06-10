@@ -5,6 +5,32 @@ Format [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) prensiplerini ta
 
 ---
 
+## [1.0.6] — 2026-06-10
+
+Güvenlik sıkılaştırma, kararlılık ve yeni özellik sürümü.
+
+### Eklenenler
+
+- **Toplu sunucu ekleme.** Sunucu ekleme penceresinin yanına gelen "Toplu ekleme" butonuyla, bir metin dosyasından tek seferde çok sayıda sunucu eklenebilir. `host`, `host|kullanıcı`, `host|kullanıcı|şifre` veya `ad|host|kullanıcı|şifre` biçimlerini destekler; ayraç olarak `|`, sekme, `;` veya `,` kullanılabilir. Geçersiz satırlar nedeniyle birlikte, içe aktarmadan önce önizlemede işaretlenir.
+
+- **İmzalı otomatik güncelleme.** İndirilen her güncelleme paketi, çalıştırılmadan önce gömülü açık anahtar ile kriptografik olarak (RSA-3072) doğrulanır. İmzası olmayan veya doğrulanamayan bir paket çalıştırılmaz — güncelleme kanalı kurcalanmaya karşı korunur.
+
+### Güvenlik
+
+- **İstemci kararlılığı ve sertleştirme.** Oturum yaşam döngüsünde (bağlantı kesme / yeniden bağlanma / kapatma) thread güvenliği baştan sona gözden geçirildi; RDP bileşeninin temizliği artık tamamen doğru thread üzerinde yapılıyor. Düz metin kimlik bilgilerinin bellekteki ömrü daraltıldı, oturum kapanışında ve panel çıkışında temizleniyor.
+
+- **Panel API sertleştirmesi.** Oturum yenileme ve sunucu detay/şifre uçlarına ek hız sınırlama (rate-limit) eklendi; cihaz bağlama (device binding) korumalı her istekte zorunlu kılındı; token doğrulamasında son kullanma süresi katı şekilde uygulanıyor. Yetkilendirme akışı ve admin paneli çıktılarında çıktı kodlaması (XSS savunması) sıkılaştırıldı.
+
+### Düzeltilenler
+
+- Geçersiz `host:port` girişlerinin bağlantıyı sessizce engellemesi giderildi.
+- Çoklu oturum / kenar çubuğu bileşenlerinin pencere kapanışındaki kaynak temizliği tamamlandı (uzun süreli kullanımda bellek sızıntısı önlemi).
+- "Özellikler" penceresindeki durum etiketi artık koyu temada da uyumlu görünüyor.
+
+[1.0.6]: https://github.com/yigitira92/GameHubRemoteEngine/releases/tag/v1.0.6
+
+---
+
 ## [1.0.5] — 2026-04-25
 
 ### Düzeltilenler

@@ -21,6 +21,14 @@
 src/
 docs/
 .claude/
+tools/
+
+# Update-signing private key — MUST NEVER be committed (K-1). Lives only on the
+# release machine. The public counterpart is embedded in UpdateService.cs.
+signing-key.b64
+*.b64
+*.pfx
+*.snk
 
 # Solution / project / build files
 *.sln
@@ -54,6 +62,7 @@ artifacts/
 
 # Release tooling and installer config (kept local, not pushed).
 build-release.ps1
+sign-release-assets.ps1
 installer.iss
 Releases/
 DEPLOY.md

@@ -1,39 +1,47 @@
-# GameHub Remote Engine — v1.0.5
+# GameHub Remote Engine — v1.0.6
 
-**Yayın tarihi:** 25 Nisan 2026
+**Yayın tarihi:** 10 Haziran 2026
 **Kanal:** Stable
-**Sürüm türü:** Acil düzeltme (hotfix)
+**Sürüm türü:** Güvenlik sıkılaştırma + yeni özellik
 
 [![İndir](https://img.shields.io/badge/⬇_%C4%B0ndir-GameHubRemoteEngine--Setup.exe_(~71_MB)-22c55e?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/yigitira92/GameHubRemoteEngine/releases/latest/download/GameHubRemoteEngine-Setup.exe)
 
 ---
 
-## Düzeltme: Sonsuz "Güncelleme var" diyaloğu
+## Bu sürümde neler var
 
-v1.0.4'te ve önceki bazı sürümlerde, app açıldığında "Yeni sürüm var" diyaloğu **kendi sürümüne kendi sürümünü öneriyordu**:
+### Toplu sunucu ekleme
+
+Sunucu ekleme penceresinin yanına yeni bir **"Toplu ekleme"** butonu geldi. Bir metin dosyasından tek seferde onlarca sunucu ekleyebilirsiniz. Desteklenen biçimler:
 
 ```
-Current version: 1.0.4+7e80fa1b92240c93f
-New version:     1.0.4
+host
+host|kullanıcı
+host|kullanıcı|şifre
+ad|host|kullanıcı|şifre
 ```
 
-**Neden:** .NET SDK'sı, build sırasında `InformationalVersion`'a otomatik olarak `+commit-hash` ekler (SourceLink özelliği). UpdateService'in version comparison fonksiyonu bu suffix'i tanımıyor, `int.Parse("4+7e80fa1...")` başarısız oluyor ve current sürümü `1.0.0` olarak okuyordu. Sonuç: latest tag `1.0.4` her zaman "newer" görünüyor → diyalog her açılışta beliriyor.
+Ayraç olarak `|`, sekme, `;` veya `,` kullanılabilir. İçe aktarmadan önce bir önizleme listesi, hangi satırların geçerli olduğunu ve varsa hatalı satırları gösterir.
 
-### v1.0.5 ile
+### İmzalı otomatik güncelleme
 
-- **Runtime fix:** `CurrentVersion` getter'ı suffix'i artık kırpıyor (`1.0.4+abc123` → `1.0.4`).
-- **Defensive fix:** `IsNewer` Parse fonksiyonu da suffix temizliyor — her iki tarafta da güvenli.
-- **Compile-time fix:** csproj'a `IncludeSourceRevisionInInformationalVersion=false` eklendi → suffix hiç oluşmuyor.
+Bu sürümle birlikte, indirilen her güncelleme paketi **çalıştırılmadan önce kriptografik olarak doğrulanır** (RSA-3072 dijital imza). İmzası bulunmayan veya doğrulanamayan bir paket asla çalıştırılmaz. Bu, güncelleme kanalını kurcalamaya karşı koruyan kalıcı bir güvenlik katmanıdır.
 
-Üç kat koruma. Bundan sonra **kendi sürümünü kendine update teklif etmez**.
+### Kararlılık ve güvenlik sertleştirmesi
+
+- Oturum yaşam döngüsü (bağlanma / bağlantı kesme / yeniden bağlanma / kapatma) thread güvenliği baştan sona elden geçirildi — bağlantı kesme ve yeniden bağlanma artık daha kararlı.
+- Bellekteki kimlik bilgilerinin ömrü daraltıldı; oturum kapanışında ve panel çıkışında temizleniyor.
+- Panel API tarafında ek hız sınırlama, zorunlu cihaz bağlama ve katı token doğrulaması.
+- Geçersiz `host:port` girişlerinin sessizce bağlantıyı engellemesi giderildi.
+- "Özellikler" penceresindeki durum etiketi koyu temada da uyumlu görünüyor.
 
 ---
 
 ## Önceki sürümler
 
+- [v1.0.5](https://github.com/yigitira92/GameHubRemoteEngine/releases/tag/v1.0.5) — Sonsuz "güncelleme var" diyaloğu hotfix
 - [v1.0.4](https://github.com/yigitira92/GameHubRemoteEngine/releases/tag/v1.0.4) — Otomatik güncelleme race-condition hotfix
 - [v1.0.3](https://github.com/yigitira92/GameHubRemoteEngine/releases/tag/v1.0.3) — Inno installer'sız sessiz güncelleme akışı
-- [v1.0.2](https://github.com/yigitira92/GameHubRemoteEngine/releases/tag/v1.0.2) — Inno /VERYSILENT bayrağı
 - [v1.0.1](https://github.com/yigitira92/GameHubRemoteEngine/releases/tag/v1.0.1) — Otomatik başlatma
 - [v1.0.0](https://github.com/yigitira92/GameHubRemoteEngine/releases/tag/v1.0.0) — İlk genel sürüm
 
@@ -41,7 +49,7 @@ New version:     1.0.4
 
 ## Kurulum
 
-**Mevcut kullanıcılar:** Uygulamanın bir sonraki açılışında otomatik güncelleme bildirimi görünür. v1.0.4'ten v1.0.5'e geçtikten sonra spurious "update available" diyaloğu artık görünmez.
+**Mevcut kullanıcılar:** Uygulamanın bir sonraki açılışında otomatik güncelleme bildirimi görünür; güncelleme tek tıkla tamamlanır. Bu sürümden itibaren güncellemeler imzalı olarak doğrulanır.
 
 **Yeni kurulum:** Yukarıdaki indirme bağlantısından `GameHubRemoteEngine-Setup.exe` dosyasını çalıştırın.
 
