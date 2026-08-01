@@ -5,6 +5,30 @@ Format [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) prensiplerini ta
 
 ---
 
+## [1.0.7] — 2026-08-01
+
+Sunucu yönetimi, izleme ve güvenlik sürümü.
+
+### Eklenenler
+
+- **Panel güç işlemleri.** WHMCS panelinden içe aktarılan sunuculara sağ tık → **Güç** menüsüyle **Başlat / Durdur / Yeniden başlat** komutları gönderilebilir. Ayrıca **Yeniden kur**, işletim sistemi seçim ekranıyla birlikte — kart tabanlı OS listesi, mevcut sistem işaretli, kalıcı silme onayı zorunlu. Uygulama artık bir RDP istemcisinden çok bir sunucu yönetim konsolu.
+
+- **Duvar / kiosk modu.** `Ctrl+Alt+K` ile tam ekran, çubuksuz Genel Bakış — tüm makineler baştan sola dizili, otomatik döngüyle vurgulanır. NOC / izleme ekranına asmak için ideal. Çıkış `Esc`.
+
+- **Kutucuk sürükle-bırak.** Genel Bakış'ta makine kutucukları sürüklenerek yeniden sıralanabilir; sıra kalıcı olarak korunur.
+
+- **Yenileme hatırlatması.** Yenileme (ödeme) tarihi yaklaşan sunucular kenar çubuğunda rozet gösterir ve açılışta özet bildirim çıkar. Bağlantı Ayarları'ndan açılıp gün eşiği ayarlanabilir.
+
+- **Uygulama kilidi.** Açılışta (ve isteğe bağlı tepsiden geri açılışta) Windows Hello veya PIN ister. PIN yalnızca tek yönlü hash olarak, DPAPI ile şifreli saklanır. Ortak bilgisayarlarda kayıtlı sunucu şifrelerini korur. Ayarlar → Genel altından etkinleştirilir; varsayılan kapalı.
+
+### Güvenlik
+
+- Yıkıcı yeniden-kurma işlemi için sıkı kota + panelin sipariş başına yeniden-kurma limitinin uygulanması. Oturum yaşam döngüsünde kararlılık ve kaynak temizliği iyileştirmeleri.
+
+[1.0.7]: https://github.com/yigitira92/GameHubRemoteEngine/releases/tag/v1.0.7
+
+---
+
 ## [1.0.6] — 2026-06-10
 
 Güvenlik sıkılaştırma, kararlılık ve yeni özellik sürümü.
