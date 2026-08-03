@@ -5,6 +5,18 @@ Format [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) prensiplerini ta
 
 ---
 
+## [1.0.8] — 2026-08-01
+
+### Düzeltilenler
+
+- **Otomatik güncelleme "20 saniye zaman aşımı" hatası giderildi.** İndirme için sabit 20 saniyelik `HttpClient.Timeout`, ~76 MB'lık paketin tamamına uygulandığı için yavaş bağlantılarda güncelleme *"The request was canceled due to the configured HttpClient.Timeout of 20 seconds elapsing"* hatasıyla yarıda kesiliyordu. Artık genel zaman aşımı kaldırıldı; her işlem kendi süresini kullanıyor — sürüm bilgisi/imza için kısa (30 sn), indirme için cömert (15 dk). Böylece yavaş bir bağlantı indirmeyi tamamlayabiliyor, takılı bir bağlantı da sonsuza kadar beklemiyor.
+
+> **Not:** Bu düzeltmeden ÖNCEKİ sürümlerde (v1.0.7 ve öncesi) zaman aşımı hatası devam eder — o sürümler bu düzeltmeye sahip olmadığı için otomatik güncelleme yine kesilebilir. Bu tek seferlik durumu aşmak için `GameHubRemoteEngine-Setup.exe` dosyasını indirip elle kurun; sonraki tüm güncellemeler sorunsuz çalışır.
+
+[1.0.8]: https://github.com/yigitira92/GameHubRemoteEngine/releases/tag/v1.0.8
+
+---
+
 ## [1.0.7] — 2026-08-01
 
 Sunucu yönetimi, izleme ve güvenlik sürümü.
