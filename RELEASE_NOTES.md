@@ -1,41 +1,35 @@
-# GameHub Remote Engine — v1.0.8
+# GameHub Remote Engine — v1.0.9
 
-**Yayın tarihi:** 1 Ağustos 2026
+**Yayın tarihi:** 28 Aralık 2026
 **Kanal:** Stable
-**Sürüm türü:** Acil düzeltme (hotfix)
+**Sürüm türü:** Yeni özellikler ve düzeltmeler
 
 [![İndir](https://img.shields.io/badge/⬇_%C4%B0ndir-GameHubRemoteEngine--Setup.exe_(~71_MB)-22c55e?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/yigitira92/GameHubRemoteEngine/releases/latest/download/GameHubRemoteEngine-Setup.exe)
 
 ---
 
-## Düzeltme: Otomatik güncelleme zaman aşımı
+Yeni arayüz sürümü. Kayıtlı sunucularınız, şifreleriniz ve ayarlarınız aynen korunur.
 
-Önceki sürümlerde güncelleme sırasında şu hata çıkabiliyordu:
+## Yenilikler
 
-```
-Güncelleme başarısız
-The request was canceled due to the configured
-HttpClient.Timeout of 20 seconds elapsing.
-```
+- **Makine haritası:** Bütün sunucularınızın bağlı, bağlanıyor, koptu veya kapalı olduğunu tek bakışta görün; duruma tıklayıp listeyi süzün.
+- **Yönet kartı:** Güç işlemleri, adresler, şifre, ödeme tarihi ve yeniden kurulum tek yerde.
+- **Yedek ve taşıma:** Sunucularınızı parolanızla şifrelenmiş tek dosyaya kaydedin, başka bilgisayarda geri yükleyin.
+- **Yerel kaynaklar:** Pano, disk, yazıcı, mikrofon ve ses paylaşımı ayarlardan açılıp kapatılır.
+- **Yeniden başlatma sonrası otomatik bağlanma:** Sunucu yanıt verdiği anda oturumunuz geri gelir.
+- **Pencereye uyan çözünürlük:** Pencereyi büyütün veya küçültün, uzak masaüstü uyum sağlar.
+- Kategoriye toplu bağlanma, sunucu notları ve tepside son bağlanılan sunucular.
 
-**Neden:** İndirme için ayarlı 20 saniyelik zaman aşımı, ~76 MB'lık paketin **tamamına** uygulanıyordu. Yavaş bağlantıda paket 20 saniyede inemeyince güncelleme yarıda kesiliyordu.
+## Düzeltmeler
 
-**v1.0.8 ile:** Genel zaman aşımı kaldırıldı. Her işlem kendi süresini kullanıyor:
-- Sürüm bilgisi + imza kontrolü: 30 saniye
-- İndirme: 15 dakika
+- Tarayıcıda "Giriş başarılı" yazdığı hâlde panel girişinin programda tamamlanmaması giderildi.
+- Bağlanırken görülen beyaz ekran giderildi.
+- Kurulum yeniden çalıştırıldığında otomatik başlatma ayarı artık silinmiyor.
+- Güncelleme indirmesi yavaş bağlantıda süre sınırına takılmıyor.
 
-Böylece yavaş bir bağlantı indirmeyi tamamlayabiliyor; gerçekten takılı bir bağlantı da sonsuza kadar beklemiyor.
+## Güncelleme
 
----
-
-## ⚠️ Önemli — tek seferlik elle kurulum
-
-Bu düzeltme v1.0.8'de. Ancak **v1.0.7 ve öncesi** sürümlerdeki istemcilerde eski 20 saniyelik zaman aşımı hâlâ olduğu için otomatik güncelleme yine kesilebilir. Bu tek seferlik durumu aşmak için:
-
-1. Yukarıdaki bağlantıdan `GameHubRemoteEngine-Setup.exe` dosyasını indirin.
-2. Çalıştırıp kurun (ayarlarınız + kayıtlı sunucularınız korunur).
-
-**v1.0.8'den sonraki tüm güncellemeler otomatik ve sorunsuz çalışır.**
+v1.0.8 kullananlar program içinden güncelleyebilir. v1.0.7 ve öncesinde güncelleme yarıda kesilirse `GameHubRemoteEngine-Setup.exe` dosyasını indirip kurun.
 
 ---
 

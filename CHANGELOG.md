@@ -5,6 +5,45 @@ Format [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) prensiplerini ta
 
 ---
 
+## [1.0.9] — 2026-12-28
+
+Yeni arayüz sürümü. Kayıtlı sunucular, şifreler ve ayarlar aynen korunur.
+
+### Eklenenler
+
+- **Makine haritası.** Her sunucu kenar çubuğunun üstünde küçük bir hücre olarak görünür: mavi bağlı, sarı bağlanıyor, kırmızı koptu, boş kapalı. Alttaki sayılara tıklayınca liste o duruma göre süzülür.
+- **Yönet kartı.** Güç işlemleri, adresler, kullanıcı adı, şifre, ödeme tarihi ve yeniden kurulum tek kartta toplandı.
+- **Yedek ve taşıma.** Sunucular, şifreler, notlar ve kategoriler, belirlediğiniz parolayla şifrelenmiş tek dosyaya kaydedilir ve başka bir bilgisayarda geri yüklenir (Ayarlar → Güvenlik ve yedek).
+- **Yerel kaynaklar.** Pano, disk, yazıcı, mikrofon, akıllı kart ve ses paylaşımı ayarlardan açılıp kapatılabilir. Disk paylaşımı varsayılan olarak kapalıdır.
+- **Yeniden başlatma sonrası otomatik bağlanma.** Sunucu yeniden başlarken program bekler ve makine yanıt verdiği anda bağlanır. Kopma nedeni ekranda gösterilir.
+- **Pencereye uyan çözünürlük.** Pencere boyutu değiştiğinde uzak masaüstü de yeni boyuta geçer, yazılar net kalır.
+- **Kategoriye toplu bağlanma**, sunucu notları ve tepsi menüsünde son bağlanılan sunucular.
+
+### Değişenler
+
+- Simge, renkler ve bütün pencereler yeniden tasarlandı; açık ve koyu tema birlikte yenilendi.
+- Oturum, Genel bakış ve Duvar görünümleri üst çubukta yan yana. Alt durum çubuğu kalktı, uzak ekrana daha çok yer kaldı.
+- Genel bakışta kapalı makinelere tek tuşla bağlanılır; Duvar görünümünde kapalı makineler de yer alır.
+- Tepsi simgesi, bağlantı koptuğunda kırmızıya, bağlanırken sarıya döner.
+- Ayarlar beş bölümde toplandı, Hakkında sayfası da oraya taşındı.
+- Program daha hızlı açılır ve daha az bellek kullanır.
+
+### Düzeltilenler
+
+- **Panel girişinin yarım kalması.** Program kurulum yapılmadan kullanıldığında veya başka klasöre taşındığında, tarayıcı "Giriş başarılı" dediği hâlde onay programa ulaşmıyordu.
+- Bağlanırken görülen beyaz ekran giderildi.
+- Kurulum yeniden çalıştırıldığında "Bilgisayar açılınca başlat" ayarı siliniyordu.
+- Program içi güncellemeden sonra Windows'un uygulama listesinde eski sürüm numarası görünüyordu.
+- Güncelleme indirmesinde toplam süre sınırı kaldırıldı; indirme yalnızca bağlantı durursa kesilir.
+
+### Güvenlik
+
+- Bağlantı geçmişi artık diske yazılmıyor. Yalnızca tepsi menüsü için son kullanılan beş sunucu hatırlanır; eski kayıtlar ilk bağlantıda silinir.
+
+[1.0.9]: https://github.com/yigitira92/GameHubRemoteEngine/releases/tag/v1.0.9
+
+---
+
 ## [1.0.8] — 2026-08-01
 
 ### Düzeltilenler
